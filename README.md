@@ -21,7 +21,9 @@ Clinical Feasibility-Constrained Joint Inference (CFCJI) evaluates every combina
 
 ### Datasets
 
-**Laparoscopic cholecystectomy.** We fine-tune the detector using instrument bounding boxes from [CholecTrack20](https://github.com/CAMMA-public/cholectrack20). For closed-set evaluation, we use the 1,128 frames in the official [CholecT50](https://github.com/CAMMA-public/cholect50) challenge test set.
+**Laparoscopic cholecystectomy.** We fine-tune the detector using instrument bounding boxes from [CholecTrack20](https://github.com/CAMMA-public/cholectrack20). For closed-set testing, we use 1,128 frames from the [CholecT50](https://github.com/CAMMA-public/cholect50) challenge validation split. The [annotation file](data/surgzsd_cholect_test.json) pairs 1,319 instrument bounding boxes with their corresponding action triplets.
+
+[Download test annotations (JSON)](https://raw.githubusercontent.com/DengNova/SurgZSD/main/data/surgzsd_cholect_test.json) · [Original images from CholecT50](https://github.com/CAMMA-public/cholect50/blob/master/docs/README-Downloads.md#cholect50-challenge-validation-set) · [Nwoye et al.](https://github.com/CAMMA-public/cholect50/blob/master/docs/README-Downloads.md#cite-ct2022) · [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 **Robot-assisted prostatectomy.** We manually annotated 1,377 frames from [ProstaTD](https://github.com/chen-yiliang/ProstaTD) to create the SurgZSD zero-shot test set. The [annotation file](data/surgzsd_prostatd_test.json) contains 2,314 instrument bounding boxes. Of these, 2,297 have complete triplets and 17 have `null` values for `action` and `target`.
 
