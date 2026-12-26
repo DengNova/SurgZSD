@@ -7,9 +7,9 @@ via Attribute Composition and Clinical Feasibility Inference</h2>
 
 [SurgZSD](https://papers.miccai.org/miccai-2026/1019-Paper3187.html) predicts a bounding box and an ⟨instrument, verb, target⟩ triplet for each instrument in a surgical frame. To add a new instrument class, we specify the attributes of its tip, joint and shaft.
 
-![Zero-shot predictions on ProstaTD. Each row compares the ground truth, SurgVLP, Qwen3VL-plus and SurgZSD on the same frame.](figs/surgzsd-examples.png)
+![A closed-set model predicts a grasper and gallbladder in a prostatectomy frame. SurgZSD uses visual attributes to identify the forceps and prostate.](figs/surgzsd-motivation.png)
 
-*Zero-shot detection on ProstaTD.* In all three examples, SurgZSD correctly identifies the forceps action as *retract*. Qwen3VL-plus predicts *grasp* in each case.
+*Figure 1. Motivation.* The yellow insulating block and curved jaws help SurgZSD recognize forceps even when this instrument class is absent from the training set.
 
 ### Method
 
@@ -21,35 +21,11 @@ Clinical Feasibility-Constrained Joint Inference (CFCJI) evaluates every combina
 
 ### Datasets
 
-[CholecTrack20](https://github.com/CAMMA-public/cholectrack20) and [CholecT50](https://github.com/CAMMA-public/cholect50) both cover laparoscopic cholecystectomy. We use the instrument bounding boxes in CholecTrack20 to fine-tune the detector and the action triplet annotations in CholecT50 for closed-set evaluation. Our zero-shot evaluation on [ProstaTD](https://github.com/chen-yiliang/ProstaTD) tests whether SurgZSD transfers to robot-assisted prostatectomy.
+**Laparoscopic cholecystectomy.** We fine-tune the detector using instrument bounding boxes from [CholecTrack20](https://github.com/CAMMA-public/cholectrack20). For closed-set evaluation, we use the 1,128 frames in the official [CholecT50](https://github.com/CAMMA-public/cholect50) challenge test set.
 
-### Results
+**Robot-assisted prostatectomy.** We manually annotated 1,377 frames from [ProstaTD](https://github.com/chen-yiliang/ProstaTD) to create the SurgZSD zero-shot test set. The [annotation file](data/surgzsd_prostatd_test.json) contains 2,314 instrument bounding boxes. Of these, 2,297 have complete triplets and 17 have `null` values for `action` and `target`.
 
-We manually annotated 1,377 ProstaTD frames for zero-shot evaluation. They contain instrument, verb and target classes absent from CholecT50. For closed-set evaluation, we used the 1,128 frames in the official CholecT50 challenge test set.
-
-| Setting | Dataset | Instrument mAP | Instrument mAR | Triplet accuracy | Triplet mAP<sub>IVT</sub> |
-|:---|:---|---:|---:|---:|---:|
-| Zero-shot | ProstaTD | 36.24% | 73.90% | 11.33% | 6.42% |
-| Closed-set | CholecT50 | 65.39% | — | — | 4.68% |
-
-Triplet accuracy counts exact matches across all three labels. Triplet mAP also requires a box IoU above 0.5. A dash indicates an unreported metric.
-
-<details>
-<summary>Zero-shot comparison and ablation study</summary>
-
-On ProstaTD, SurgZSD improves triplet accuracy by 5.65 percentage points over Qwen3VL-plus. Joint inference raises accuracy from 8.93% to 11.33%.
-
-| Method | Triplet accuracy | Triplet mAP<sub>IVT</sub> |
-|:---|---:|---:|
-| SurgVLP | 0.04% | 4.28% |
-| Qwen3VL-plus | 5.68% | 5.69% |
-| SurgZSD without MKAC and CFCJI | 6.84% | 5.72% |
-| SurgZSD without CFCJI | 8.93% | 6.24% |
-| **SurgZSD** | **11.33%** | **6.42%** |
-
-See Tables 1 and 3 in the [MICCAI 2026 paper](https://papers.miccai.org/miccai-2026/1019-Paper3187.html).
-
-</details>
+[Download test annotations (JSON)](https://raw.githubusercontent.com/DengNova/SurgZSD/main/data/surgzsd_prostatd_test.json) · [Request the original images from ProstaTD](https://github.com/chen-yiliang/ProstaTD#download-access)
 
 ### Citation
 
