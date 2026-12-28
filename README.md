@@ -19,6 +19,10 @@ Clinical Feasibility-Constrained Joint Inference (CFCJI) evaluates every combina
 
 ![SurgZSD framework. Stage A detects instruments, Stage B matches attributes to candidate labels, and Stage C selects the highest-scoring triplet.](figs/surgzsd-framework.png)
 
+### Code
+
+The source code will be released soon.
+
 ### Datasets
 
 We fine-tune the instrument detector on CholecTrack20 and evaluate SurgZSD on two surgical procedures. For closed-set evaluation, we use the official CholecT50 challenge validation split. For zero-shot evaluation, we manually annotated a subset of ProstaTD.
